@@ -1,0 +1,9 @@
+module ZCarPlay.Views
+AppPage 1.0 AppPage.qml
+AppGridView 1.0 AppGridView.qml
+SplitPicker 1.0 SplitPicker.qml
+DockBar 1.0 DockBar.qml
+StatTile 1.0 StatTile.qml
+Sparkline 1.0 Sparkline.qml
+ControlCenter 1.0 ControlCenter.qml
+AssistiveTouch 1.0 AssistiveTouch.qml

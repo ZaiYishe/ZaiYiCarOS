@@ -1,0 +1,6 @@
+# 语音唤醒运行时依赖（装进 python3 或独立 venv 均可）
+#   python3 -m venv models/.venv
+#   models/.venv/bin/pip install -r models/wake/requirements.txt
+numpy
+onnxruntime
+sounddevice

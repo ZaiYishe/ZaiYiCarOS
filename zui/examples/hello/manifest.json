@@ -1,0 +1,55 @@
+{
+  "id": "dev.zcarplay.hello",
+  "name": "Hello ZUI",
+  "version": "1.0.0",
+  "entry": "main.qml",
+  "accent": "#3D6BFF",
+  "description": "最小 ZUI 应用包示例：一个页面 + 一个 App Intent。",
+  "permissions": [
+    { "name": "notifications", "banner": true, "importance": "default" },
+    { "name": "bluetooth" },
+    { "name": "wifi" },
+    { "name": "location" },
+    { "name": "system" }
+  ],
+  "ai": {
+    "context": true,
+    "model": "auto",
+    "system": "你是车机助手，回答简短。",
+    "contextTokens": 2048,
+    "warmup": "本应用是 Hello ZUI 示例：只有一个页面，可以切换问候语的显示与样式，并提供一个“打招呼”Intent。回答时保持一到两句话。"
+  },
+  "intents": [
+    {
+      "id": "hello.greet",
+      "title": "打招呼",
+      "description": "把页面上的问候语改成 Hello, <name>!",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" }
+        },
+        "required": []
+      }
+    }
+  ],
+  "settings": [
+    {
+      "key": "showGreeting",
+      "type": "toggle",
+      "title": "显示问候语",
+      "description": "关闭后页面只保留背景",
+      "default": true
+    },
+    {
+      "key": "greetingStyle",
+      "type": "choice",
+      "title": "问候语样式",
+      "default": "exclaim",
+      "options": [
+        { "value": "plain", "text": "普通" },
+        { "value": "exclaim", "text": "加感叹号" }
+      ]
+    }
+  ]
+}

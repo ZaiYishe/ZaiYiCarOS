@@ -1,0 +1,7 @@
+module ZCarPlay.Apps
+SettingsApp 1.0 SettingsApp.qml
+StoreApp 1.0 StoreApp.qml
+MediaApp 1.0 MediaApp.qml
+FilesApp 1.0 FilesApp.qml
+TipsApp 1.0 TipsApp.qml
+SecurityApp 1.0 SecurityApp.qml

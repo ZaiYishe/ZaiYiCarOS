@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixso HTML</title>
+  <link rel="stylesheet" href="css/font.css">
+  <script src="js/animation.js"></script>
+  <style>
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+ol,ul,menu {
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+ol li::marker, ul li::before {
+  letter-spacing: 0;
+}
+
+.scroll-container > div {
+  width: 100%;
+}
+
+.container > div {
+  width: 100%;
+}
+
+.Pixso-canvas-0_1 > div {
+  width: 100%;
+}
+
+html {
+  width: 100%;
+  height: 100%;
+}
+
+body { 
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background-color: white;
+}
+    
+span {
+  word-break: break-word;
+}
+
+.container {
+  width: 100%;
+  height: 100%;
+}
+
+.scroll-container {
+  height: 100%;
+  width: 100%;
+  overflow: auto;
+}
+
+.Pixso-canvas-0_1,.Pixso-frame-2_1 {
+  width: 100%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.Pixso-canvas-0_1 {
+  height: 100%;
+}
+
+.Pixso-frame-2_1 {
+  height: 1194px;
+  min-width: 834px;
+  overflow: hidden;
+  transform: rotate(-90deg);
+  background-color: rgba(255, 255, 255, 1);
+}
+
+.Pixso-rectangle-3_10,.Pixso-rectangle-2_2,.Pixso-rectangle-3_1,.Pixso-rectangle-3_3,.Pixso-rectangle-3_2,.Pixso-rectangle-3_4,.Pixso-rectangle-3_5,.Pixso-rectangle-3_6,.Pixso-rectangle-3_7,.Pixso-rectangle-3_8,.Pixso-rectangle-3_9,.Pixso-rectangle-3_11,.Pixso-rectangle-3_13,.Pixso-rectangle-3_14 {
+  position: absolute;
+  transform: rotate(90deg);
+}
+
+.Pixso-rectangle-3_10,.Pixso-rectangle-2_2 {
+  height: 834px;
+  top: 0px;
+}
+
+.Pixso-rectangle-3_10 {
+  width: 1063px;
+  left: 131px;
+  background-color: rgba(234, 255, 0, 1);
+}
+
+.Pixso-rectangle-2_2 {
+  width: 131px;
+  left: 0px;
+  background-color: rgba(196, 196, 196, 1);
+}
+
+.Pixso-rectangle-3_1,.Pixso-rectangle-3_3,.Pixso-rectangle-3_2,.Pixso-rectangle-3_4,.Pixso-rectangle-3_5,.Pixso-rectangle-3_6 {
+  width: 250px;
+  height: 250px;
+  border-radius: 69px 69px 69px 69px;
+  background-color: rgba(253, 157, 157, 1);
+}
+
+.Pixso-rectangle-3_1 {
+  left: 221px;
+  top: 108px;
+}
+
+.Pixso-rectangle-3_3 {
+  left: 861px;
+  top: 108px;
+}
+
+.Pixso-rectangle-3_2 {
+  left: 541px;
+  top: 108px;
+}
+
+.Pixso-rectangle-3_4 {
+  left: 221px;
+  top: 475px;
+}
+
+.Pixso-rectangle-3_5 {
+  left: 861px;
+  top: 475px;
+}
+
+.Pixso-rectangle-3_6 {
+  left: 541px;
+  top: 475px;
+}
+
+.Pixso-rectangle-3_7,.Pixso-rectangle-3_8 {
+  height: 43px;
+  left: 562px;
+  top: 766px;
+  border-radius: 114px 114px 114px 114px;
+}
+
+.Pixso-rectangle-3_7 {
+  width: 208px;
+  background-color: rgba(138, 213, 190, 0.45);
+}
+
+.Pixso-rectangle-3_8 {
+  width: 65px;
+  background-color: rgba(0, 255, 179, 1);
+}
+
+.Pixso-rectangle-3_9,.Pixso-rectangle-3_13 {
+  width: 85px;
+  height: 85px;
+  left: 23px;
+}
+
+.Pixso-rectangle-3_9 {
+  top: 715px;
+  border-radius: 27px 27px 27px 27px;
+  background-color: rgba(0, 191, 255, 1);
+}
+
+.Pixso-rectangle-3_11 {
+  width: 76px;
+  height: 573px;
+  left: 27px;
+  top: 108px;
+  border-radius: 48px 48px 48px 48px;
+  background-color: rgba(255, 0, 0, 1);
+}
+
+.Pixso-rectangle-3_13 {
+  top: 9px;
+  border-radius: 56px 56px 56px 56px;
+  background-color: rgba(13, 0, 255, 1);
+}
+
+.Pixso-rectangle-3_14 {
+  width: 627px;
+  height: 698px;
+  left: 103.5px;
+  top: 122.5px;
+  border-radius: 37px 37px 37px 37px;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25) ;
+  background-color: rgba(242, 0, 255, 1);
+}
+
+
+  </style>
+</head>
+<body>
+<div class="scroll-container">
+  <div id="0_1" class="Pixso-canvas-0_1">
+    <div id="2_1" class="Pixso-frame-2_1">
+      <div id="3_10" class="Pixso-rectangle-3_10"></div>
+      <div id="2_2" class="Pixso-rectangle-2_2"></div>
+      <div id="3_1" class="Pixso-rectangle-3_1"></div>
+      <div id="3_3" class="Pixso-rectangle-3_3"></div>
+      <div id="3_2" class="Pixso-rectangle-3_2"></div>
+      <div id="3_4" class="Pixso-rectangle-3_4"></div>
+      <div id="3_5" class="Pixso-rectangle-3_5"></div>
+      <div id="3_6" class="Pixso-rectangle-3_6"></div>
+      <div id="3_7" class="Pixso-rectangle-3_7"></div>
+      <div id="3_8" class="Pixso-rectangle-3_8"></div>
+      <div id="3_9" class="Pixso-rectangle-3_9"></div>
+      <div id="3_11" class="Pixso-rectangle-3_11"></div>
+      <div id="3_13" class="Pixso-rectangle-3_13"></div>
+      <div id="3_14" class="Pixso-rectangle-3_14"></div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+
+</script>
+
+</body>
+</html>
+<!-- 这是一个参考文件，用于展示布局。其中解释如下：
+
+1. 每一个颜色的区域分别代表一个 QML 控件，包括底层和应用按钮层。
+2. 左边侧栏上面的组件是空的，其具体所指不需要非常理解。
+3. 明黄色部分：指背景，只存在于这些区域。
+4. 灰色部分：Dock 栏。
+5. 灰色 Dock 栏上面的浅蓝色部分：快捷按钮。
+6. 红色胶囊状部分：从下往上的进度条，里面可以随便填东西，仅作为示意，颜色后续可随意更换。
+7. 上方深蓝色部分：快捷按钮。
+8. 右边明黄色部分（将来会被替换成背景图片）上面的粉色区域：应用图标。
+9. 下方的淡青色和深青色区域：是一体的，代表应用页的第几页，支持按页数滑动变化样子。 
+10. 紫色的带有外阴影的部分是 Dock 栏上面的东西，被点击以后可能出现的就是这是 Dock 栏的独有的一个小浮窗,实际上它不总是显示，但是其永远显示在最上层
+
+11.窗口，虽然没有体现出来，但是应用图标在被点击以后，它实际上并不会把左边的 Dock 栏及其内容遮蔽掉，而是将右侧的这些部分全部遮蔽掉，来实现全屏。并且它有且只有全屏，在当前版本下。
+-->
+

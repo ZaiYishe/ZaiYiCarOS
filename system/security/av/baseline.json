@@ -1,0 +1,466 @@
+{
+  "schema": 1,
+  "version": "2026.11.22.1",
+  "updated_at": "2026-11-22T00:00:00Z",
+  "product": "ZaiyiAV",
+  "samples": [
+    {
+      "sha256": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+      "md5": "44d88612fea8a8f36de82e1278abb02f",
+      "name": "Test.EICAR",
+      "family": "Test",
+      "severity": "high",
+      "desc": {
+        "zh": "EICAR 标准防病毒测试样本（不是真实病毒，用于验证查杀链路）",
+        "en": "EICAR standard antivirus test sample (not real malware; used to verify detection)"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "behavior.reverse-shell",
+      "name": "Linux.Backdoor.ReverseShell",
+      "severity": "high",
+      "family": "Backdoor",
+      "kind": "regex",
+      "patterns": [
+        "/dev/(tcp|udp)/[0-9a-z.:\\-]+/[0-9]{1,5}",
+        "(nc|ncat|netcat)\\s+-e\\s+/bin/(ba)?sh",
+        "socat\\s+.*exec:"
+      ],
+      "modes": ["quick", "deep"],
+      "desc": {
+        "zh": "脚本建立反弹 shell，把控制权交给远程主机",
+        "en": "Script opens a reverse shell to a remote host"
+      }
+    },
+    {
+      "id": "behavior.download-exec",
+      "name": "Trojan.Downloader.PipeShell",
+      "severity": "high",
+      "family": "Downloader",
+      "kind": "regex",
+      "patterns": [
+        "(curl|wget)\\s+[^\\n|;]{1,200}\\|\\s*(sudo\\s+)?(ba|z)?sh"
+      ],
+      "modes": ["quick", "deep"],
+      "desc": {
+        "zh": "下载远程脚本后直接执行",
+        "en": "Downloads a remote script and pipes it into a shell"
+      }
+    },
+    {
+      "id": "behavior.base64-exec",
+      "name": "Trojan.Encoder.Base64Exec",
+      "severity": "high",
+      "family": "Trojan",
+      "kind": "regex",
+      "patterns": [
+        "base64\\s+(-d|--decode)[^\\n]{0,80}\\|\\s*(sudo\\s+)?(ba|z)?sh"
+      ],
+      "modes": ["quick", "deep"],
+      "desc": {
+        "zh": "解码 Base64 内容后交给 shell 执行，常用于隐藏载荷",
+        "en": "Decodes Base64 payload and executes it through a shell"
+      }
+    },
+    {
+      "id": "behavior.persistence",
+      "name": "Persistence.StartupHook",
+      "severity": "medium",
+      "family": "Persistence",
+      "kind": "regex",
+      "patterns": [
+        ">>?\\s*/etc/(rc\\.local|profile\\.d/)",
+        "crontab\\s+(-e|-l)?[^\\n]{0,40}(/tmp/|/dev/shm/)",
+        "systemctl\\s+enable\\s+[a-z0-9._@-]+"
+      ],
+      "modes": ["quick", "deep"],
+      "desc": {
+        "zh": "写入开机自启位置，尝试长期驻留",
+        "en": "Writes to startup hooks to persist across reboots"
+      }
+    },
+    {
+      "id": "behavior.ssh-key",
+      "name": "Persistence.AuthorizedKeys",
+      "severity": "medium",
+      "family": "Persistence",
+      "kind": "regex",
+      "patterns": [
+        "(>>?\\s*[^\\n]{0,80}authorized_keys)",
+        "(ssh-rsa|ssh-ed25519|ecdsa-sha2-nistp256)\\s+AAAA[0-9A-Za-z+/=]{32,}"
+      ],
+      "modes": ["quick", "deep"],
+      "desc": {
+        "zh": "向 authorized_keys 写入公钥，创建免密后门",
+        "en": "Adds an SSH key to authorized_keys to create a passwordless backdoor"
+      }
+    },
+    {
+      "id": "behavior.credential-dump",
+      "name": "HackTool.CredentialDump",
+      "severity": "high",
+      "family": "HackTool",
+      "kind": "literal",
+      "patterns": [
+        "mimikatz",
+        "sekurlsa::logonpasswords",
+        "lsadump::sam"
+      ],
+      "modes": ["quick", "deep"],
+      "desc": {
+        "zh": "包含凭据窃取工具的特征字符串",
+        "en": "Contains credential dumping tool signatures"
+      }
+    },
+    {
+      "id": "behavior.keylogger",
+      "name": "Spyware.Keylogger",
+      "severity": "medium",
+      "family": "Spyware",
+      "kind": "regex",
+      "patterns": [
+        "pynput\\.keyboard",
+        "GetAsyncKeyState\\s*\\(",
+        "SetWindowsHookEx[^\\n]{0,40}WH_KEYBOARD"
+      ],
+      "modes": ["quick", "deep"],
+      "desc": {
+        "zh": "注册全局键盘监听，可能用于记录用户输入",
+        "en": "Registers global keyboard hooks, possibly to log user input"
+      }
+    },
+    {
+      "id": "behavior.miner",
+      "name": "PUA.CoinMiner",
+      "severity": "medium",
+      "family": "PUA",
+      "kind": "regex",
+      "patterns": [
+        "stratum\\+(tcp|ssl)://",
+        "xmrig|minerd|cpuminer",
+        "--donate-level\\s*[0-9]+"
+      ],
+      "modes": ["quick", "deep"],
+      "desc": {
+        "zh": "包含门罗币挖矿程序或矿池地址特征",
+        "en": "Contains cryptomining binary or mining pool signatures"
+      }
+    },
+    {
+      "id": "behavior.ddos-bot",
+      "name": "Botnet.DDoS",
+      "severity": "medium",
+      "family": "Botnet",
+      "kind": "literal",
+      "patterns": [
+        "hping3",
+        "slowloris",
+        "loic",
+        "ddos attack script"
+      ],
+      "modes": ["quick", "deep"],
+      "desc": {
+        "zh": "包含拒绝服务攻击工具特征",
+        "en": "Contains denial-of-service attack tool signatures"
+      }
+    },
+    {
+      "id": "web.webshell",
+      "name": "WebShell.PHP",
+      "severity": "high",
+      "family": "WebShell",
+      "kind": "regex",
+      "patterns": [
+        "(eval|assert|system|passthru|shell_exec)\\s*\\(\\s*\\$_(POST|GET|REQUEST|COOKIE)",
+        "\\$_(POST|GET|REQUEST)\\s*\\[[^\\]]+\\]\\s*\\)"
+      ],
+      "extensions": [".php", ".phtml", ".php5", ".inc"],
+      "modes": ["quick", "deep"],
+      "desc": {
+        "zh": "PHP 后门，直接执行请求参数中的代码",
+        "en": "PHP backdoor executing attacker-supplied request parameters"
+      }
+    },
+    {
+      "id": "impact.ransom-note",
+      "name": "Ransom.Note",
+      "severity": "high",
+      "family": "Ransomware",
+      "kind": "regex",
+      "patterns": [
+        "your files (have been|are) encrypted",
+        "pay[^\\n]{0,60}bitcoin[^\\n]{0,60}decrypt",
+        "readme_for_decrypt|decrypt_instructions",
+        "all your files are encrypted"
+      ],
+      "modes": ["quick", "deep"],
+      "desc": {
+        "zh": "勒索信内容，提示文件被加密并要求付款",
+        "en": "Ransom note text claiming files were encrypted"
+      }
+    },
+    {
+      "id": "impact.shadow-delete",
+      "name": "Ransom.ShadowDelete",
+      "severity": "high",
+      "family": "Ransomware",
+      "kind": "regex",
+      "patterns": [
+        "vssadmin(\\.exe)?\\s+delete\\s+shadows",
+        "wbadmin(\\.exe)?\\s+delete\\s+catalog",
+        "bcdedit[^\\n]{0,60}recoveryenabled\\s+no"
+      ],
+      "modes": ["quick", "deep"],
+      "desc": {
+        "zh": "删除卷影副本与恢复介质，勒索前常见动作",
+        "en": "Deletes shadow copies and recovery media, common before ransomware encryption"
+      }
+    },
+    {
+      "id": "tool.cobaltstrike",
+      "name": "HackTool.CobaltStrike",
+      "severity": "high",
+      "family": "HackTool",
+      "kind": "literal",
+      "patterns": [
+        "cobaltstrike",
+        "beacon.x64.dll",
+        "malleable_c2"
+      ],
+      "modes": ["quick", "deep"],
+      "desc": {
+        "zh": "包含 Cobalt Strike 渗透框架特征",
+        "en": "Contains Cobalt Strike framework signatures"
+      }
+    },
+    {
+      "id": "tool.rat",
+      "name": "Backdoor.RAT",
+      "severity": "high",
+      "family": "Backdoor",
+      "kind": "literal",
+      "patterns": [
+        "njrat",
+        "asyncrat",
+        "remcos",
+        "quasarirc",
+        "darkcomet"
+      ],
+      "modes": ["quick", "deep"],
+      "desc": {
+        "zh": "包含远程控制木马家族特征",
+        "en": "Contains remote access trojan family signatures"
+      }
+    },
+    {
+      "id": "behavior.powershell-encoded",
+      "name": "Trojan.PowerShell.Encoded",
+      "severity": "high",
+      "family": "Trojan",
+      "kind": "regex",
+      "patterns": [
+        "powershell(\\.exe)?\\s+-(enc|encodedcommand)\\s+[A-Za-z0-9+/=]{20,}"
+      ],
+      "modes": ["quick", "deep"],
+      "desc": {
+        "zh": "使用编码命令隐藏 PowerShell 载荷",
+        "en": "Uses encoded PowerShell commands to hide the payload"
+      }
+    },
+    {
+      "id": "behavior.ld-preload",
+      "name": "Rootkit.LdPreload",
+      "severity": "medium",
+      "family": "Rootkit",
+      "kind": "regex",
+      "patterns": [
+        "/etc/ld\\.so\\.preload",
+        "LD_PRELOAD\\s*=\\s*[^\\s]+"
+      ],
+      "modes": ["quick", "deep"],
+      "desc": {
+        "zh": "通过 LD_PRELOAD 劫持动态库加载，可能用于隐藏进程",
+        "en": "Hijacks dynamic library loading through LD_PRELOAD"
+      }
+    },
+    {
+      "id": "behavior.tmp-service",
+      "name": "Persistence.TempService",
+      "severity": "medium",
+      "family": "Persistence",
+      "kind": "regex",
+      "patterns": [
+        "ExecStart=\\s*/(tmp|var/tmp|dev/shm)/"
+      ],
+      "extensions": [".service", ".timer"],
+      "modes": ["quick", "deep"],
+      "desc": {
+        "zh": "系统服务从临时目录启动，常见于恶意驻留",
+        "en": "System service launches from a temporary directory"
+      }
+    },
+    {
+      "id": "test.eicar",
+      "name": "Test.EICAR",
+      "severity": "high",
+      "family": "Test",
+      "kind": "literal",
+      "patterns": [
+        "EICAR-STANDARD-ANTIVIRUS-TEST-FILE"
+      ],
+      "modes": ["quick", "deep"],
+      "desc": {
+        "zh": "EICAR 标准测试字符串",
+        "en": "EICAR standard test string"
+      }
+    },
+    {
+      "id": "impact.mass-encrypt",
+      "name": "Ransom.MassEncrypt",
+      "severity": "high",
+      "family": "Ransomware",
+      "kind": "regex",
+      "patterns": [
+        "openssl\\s+enc\\s+-[a-z0-9-]+[^\\n]{0,80}-in\\s+",
+        "for\\s+[a-z]\\s+in\\s+[^\\n]{0,80}openssl\\s+enc"
+      ],
+      "extensions": [".sh", ".py", ".pl", ".rb", ""],
+      "modes": ["deep"],
+      "desc": {
+        "zh": "批量加密文件的脚本行为，疑似勒索软件",
+        "en": "Script encrypts files in bulk, characteristic of ransomware"
+      }
+    },
+    {
+      "id": "impact.shadow-read",
+      "name": "HackTool.ShadowRead",
+      "severity": "high",
+      "family": "HackTool",
+      "kind": "regex",
+      "patterns": [
+        "vssadmin(\\.exe)?\\s+list\\s+shadows",
+        "ntdsutil",
+        "secretsdump(\\.py)?",
+        "impacket-secretsdump"
+      ],
+      "modes": ["deep"],
+      "desc": {
+        "zh": "读取卷影副本或域控数据库，可能用于窃取凭据",
+        "en": "Reads shadow copies or the domain database to steal credentials"
+      }
+    },
+    {
+      "id": "document.office-macro",
+      "name": "Trojan.Macro",
+      "severity": "high",
+      "family": "Trojan",
+      "kind": "utf16",
+      "patterns": [
+        "AutoOpen",
+        "Document_Open",
+        "Workbook_Open",
+        "CreateObject(\"WScript.Shell\")",
+        "Shell(\"cmd"
+      ],
+      "extensions": [".doc", ".docx", ".docm", ".xls", ".xlsx", ".xlsm", ".ppt", ".pptx", ".pptm"],
+      "modes": ["deep"],
+      "desc": {
+        "zh": "Office 文档包含自动执行的宏代码",
+        "en": "Office document contains auto-executing macro code"
+      }
+    },
+    {
+      "id": "behavior.steal-browser",
+      "name": "Spyware.BrowserStealer",
+      "severity": "high",
+      "family": "Spyware",
+      "kind": "regex",
+      "patterns": [
+        "(cp|copy|Copy-Item)[^\\n]{0,80}(Login Data|Local State|cookies\\.sqlite)",
+        "key4\\.db[^\\n]{0,40}(copy|cp|upload)"
+      ],
+      "modes": ["deep"],
+      "desc": {
+        "zh": "复制浏览器登录数据或 Cookie，疑似信息窃取",
+        "en": "Copies browser login data or cookies, likely credential theft"
+      }
+    },
+    {
+      "id": "behavior.anti-forensics",
+      "name": "DefenseEvasion.AntiForensics",
+      "severity": "medium",
+      "family": "DefenseEvasion",
+      "kind": "regex",
+      "patterns": [
+        "wevtutil(\\.exe)?\\s+cl",
+        "Clear-EventLog",
+        "shred\\s+-[a-z]*z",
+        "history\\s+-c\\s*$"
+      ],
+      "modes": ["deep"],
+      "desc": {
+        "zh": "清理系统日志或覆写文件，试图抹除痕迹",
+        "en": "Clears system logs or wipes files to remove traces"
+      }
+    }
+  ],
+  "apk_combos": [
+    {
+      "name": "Android.Spyware.SmsStealer",
+      "severity": "high",
+      "family": "Spyware",
+      "requires": [
+        "android.permission.READ_SMS",
+        "android.permission.RECEIVE_SMS",
+        "android.permission.INTERNET"
+      ],
+      "desc": {
+        "zh": "同时申请读取短信、接收短信与联网，疑似短信窃取",
+        "en": "Requests SMS read/receive and network access, likely SMS theft"
+      }
+    },
+    {
+      "name": "Android.Trojan.PremiumSms",
+      "severity": "high",
+      "family": "Trojan",
+      "requires": [
+        "android.permission.SEND_SMS",
+        "android.permission.READ_PHONE_STATE",
+        "android.permission.INTERNET"
+      ],
+      "desc": {
+        "zh": "同时申请发送短信、读取电话状态与联网，疑似暗扣费",
+        "en": "Requests SMS sending and phone state with network access, likely premium SMS fraud"
+      }
+    },
+    {
+      "name": "Android.Riskware.Overlay",
+      "severity": "medium",
+      "family": "Riskware",
+      "requires": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.INTERNET"
+      ],
+      "desc": {
+        "zh": "申请悬浮窗与联网，可能用于覆盖钓鱼界面",
+        "en": "Requests overlay window and network access, possibly for phishing overlays"
+      }
+    },
+    {
+      "name": "Android.Spyware.CallRecord",
+      "severity": "high",
+      "family": "Spyware",
+      "requires": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_CALL_LOG",
+        "android.permission.INTERNET"
+      ],
+      "desc": {
+        "zh": "同时申请录音、读取通话记录与联网，疑似通话监听",
+        "en": "Requests audio recording, call log and network access, likely call surveillance"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+module ZCarPlay.Core
+singleton Lang 1.0 Lang.qml
+singleton Platform 1.0 Platform.qml
+singleton Settings 1.0 Settings.qml
+singleton Apps 1.0 Apps.qml
+singleton Media 1.0 Media.qml
+singleton Bluetooth 1.0 Bluetooth.qml
+singleton Keyboard 1.0 Keyboard.qml
+singleton DesktopState 1.0 DesktopState.qml
+singleton Files 1.0 Files.qml
+singleton CapsulePolicy 1.0 CapsulePolicy.qml
+singleton TouchSim 1.0 TouchSim.qml
+singleton Notifications 1.0 Notifications.qml
+singleton Security 1.0 Security.qml
+singleton DisplayLayout 1.0 DisplayLayout.qml
+singleton Zinnia 1.0 Zinnia.qml

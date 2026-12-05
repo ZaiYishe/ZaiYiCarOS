@@ -1,0 +1,5 @@
+# 载异 CarOS 厂商签名公钥（Ed25519，裸 32 字节 hex）
+# 指纹（SHA-256 / 与 OMKA seal_id 一致）：
+# c436d906b48053c7ecb1bece3c5a473d85c14df4b3feb89a21f98cdeba0f6681
+# 仅允许离线更新；Settings 中不可修改。
+6b6f342d398d63a133859d0825877f1b4990ed3e2b0288568cda752bebf9969c

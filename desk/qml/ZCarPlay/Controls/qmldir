@@ -1,0 +1,7 @@
+module ZCarPlay.Controls
+AppIcon 1.0 AppIcon.qml
+DockButton 1.0 DockButton.qml
+SmartCapsule 1.0 SmartCapsule.qml
+PageIndicatorBar 1.0 PageIndicatorBar.qml
+FloatingPanel 1.0 FloatingPanel.qml
+AssistiveKey 1.0 AssistiveKey.qml
