@@ -19,7 +19,7 @@
 c436d906b48053c7ecb1bece3c5a473d85c14df4b3feb89a21f98cdeba0f6681
 ```
 
-服务端私钥对应文件为 `new Offical web/src(fordevlop)/signing/keys/vendor.key`，**永不下发到车机**。
+对应的厂商私钥只在签名服务器上离线保管，不进仓库、不下发到车机；本仓库与车机侧仅持有公钥信任根。
 
 ---
 
