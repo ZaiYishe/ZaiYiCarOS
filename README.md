@@ -2,17 +2,17 @@
 
 **版本 0.3.8** · Zaiyi© 载异社
 
-一套用 Qt 6 + QML 从零写的 Linux 车机桌面。桌面本身就是 Wayland 合成器，自带一套叫 ZUI 的声明式 UI 框架，还能把安卓应用（Waydroid）装进桌面，窗口和本机应用同等待遇。
 
-## 先说清楚几件事
+
+## 声明
 
 Zaiyi CarOS 是给老车和改装车准备的智能车机：让没有原厂车机的车，也能装上一块好用、好看、能自己折腾的车机屏幕。现在还在原型阶段，功能能跑但不完善，边角问题不少，会一直迭代下去。
 
 代码由 AI 辅助生成，学生团队课余时间维护。遇到问题欢迎提 issue 或 PR，指哪改哪。
 
-仓库边界说明一下：这里只有源代码和文档，离线大模型的 GGUF 权重（好几个 GB）、预编译的 llama-server、自建内核产物都不在里面，脚本会按需下载或构建；成品镜像用下文的打包脚本自己生成。
+仓库边界：当前仓库只有源代码和文档，离线大模型的 GGUF 权重（大于5GB）、预编译的 llama-server、自建内核产物都不在里面，脚本会按需下载或构建；成品镜像用下文的打包脚本自己生成。
 
-## 它是什么
+## 简述
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
@@ -62,7 +62,7 @@ Zaiyi CarOS/
 
 开发文档不在这个仓库里，见文末说明。
 
-## 把它跑起来
+## 运行
 
 环境：Ubuntu 24.04（WSL2 或真机）。
 
@@ -91,16 +91,16 @@ sudo apt-get install -y qt6-wayland qt6-multimedia-dev qml6-module-qtmultimedia 
 wsl -d Ubuntu-24.04 -e bash "/mnt/d/ZaiyiCarOS/system/dev-run.sh"
 ```
 
-两个小坑提前说：
+注意：
 
 - 源码放在 /mnt/d 这类 Windows 挂载盘上时，CMake 构建目录必须挪到 Linux 原生文件系统，否则会报 Operation not permitted（dev-run.sh 已经处理好了）。
 - 开发时合成器必须走 X11（`QT_QPA_PLATFORM=xcb`，脚本已设好）。如果让它以 Wayland 客户端身份跑在 WSLg 里，HiDPI 缩放会让安卓画面缩成中间一小块。
 
 `desk/run.py` 是纯 QML 原型启动器（PySide6），不编译 C++ 就能先看界面效果。
 
-## 系统都有什么
+## 系统包含：
 
-挑几件值得一提的：
+值得关注的列表：
 
 - 安卓应用托管。Waydroid 跑安卓，窗口作为 Wayland 客户端直接落进桌面，和内置应用一样 1:1 铺满内容区、不压 Dock。启动进度是真实的——画面真的画到桌面上了才算 100%，卡住了会如实告诉你卡在哪一步。
 - 媒体。播放 U 盘里的音视频，关掉界面播放不会停（播放器在服务层，不在界面上）。音量和播放控制是 Linux、安卓两边一起管的：PipeWire / MPRIS / 安卓 media key。
@@ -114,13 +114,13 @@ wsl -d Ubuntu-24.04 -e bash "/mnt/d/ZaiyiCarOS/system/dev-run.sh"
 - AI Agent 接口。本地 unix socket，外部 Agent 可以读页面结构、模拟点击和输入、调用应用注册的 Intent，带 token 鉴权。这是系统级能力，不是某个 App 的私有功能。
 - 安全模块。应用包 Ed25519 签名校验、策略验签与防回滚、吊销判定、病毒扫描闸门、审计日志，原则是默认拒绝。详见 [system/security/](system/security/)。
 
-## 想给它写应用？
+## 如何为本系统开发应用
 
-ZUI 应用说穿了就是一个普通的 zip：根目录放一个 manifest.json，再加入口 QML 和图标，拷进 U 盘的 Carplay_App 目录，在应用商城里点一下就装上了。装完的纯 QML 应用直接跑在窗口层里，不另起进程，动画、布局、生命周期都和内置应用一模一样。[zui/examples/hello/](zui/examples/hello/) 里有个最小例子可以照着玩。
+ZUI 应用就是一个普通的 zip：根目录放一个 manifest.json，再加入口 QML 和图标，拷进 U 盘的 Carplay_App 目录，在应用商城里点一下就装上了。装完的纯 QML 应用直接跑在窗口层里，不另起进程，动画、布局、生命周期都和内置应用一模一样。[zui/examples/hello/](zui/examples/hello/) 里有个最小例子可以照着玩。
 
-组件文档、Agent 协议细节、打包规范这些开发者指南不放在 GitHub 上。想深入玩的话，请移步我们官方哔哩哔哩账号，教程和最新动态都在那边更新。
+组件文档、Agent 协议细节、打包规范这些开发者指南不放在 GitHub 上。想深入玩的话，请移步我们官方哔哩哔哩账号（哔哩哔哩-载异社：UID:3546786096482443），与本项目有关的最新动态都在那边更新。
 
-## 打包成镜像
+## 镜像打包
 
 把桌面连同它需要的整个 Linux 环境（Qt6、Waydroid、PipeWire……）打成一份可分发的镜像。分两步走，因为导出必须在 Windows 侧做：
 
@@ -182,3 +182,11 @@ QEMU 启动自检会在串口打印 ZC-CORE:ALL-OK，见到它就是通过了。
 ## 许可
 
 见 [LICENSE](LICENSE)。
+
+## 文档维护
+
+本项目文档由AI生成，人工修审，有AI味（大概率鱼八股）请谅解（修不过来了qwq）
+
+## 支持＆建议的信息取得处
+载异社哔哩哔哩账号（UID:3546786096482443）
+载异社官方网站（[https://zaiyi.dpdns.org](https://zaiyi.dpdns.org/)）
